@@ -745,13 +745,13 @@ export default function ShoaibTasmiyaInvitationPage() {
 
                 <h2
                   ref={finaleNamesRef}
-                  className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#2C2420] tracking-[0.12em] sm:tracking-[0.18em] font-normal leading-tight uppercase px-4 will-change-transform opacity-0"
+                  className="font-serif text-2xl sm:text-4xl md:text-5xl text-[#2C2420] tracking-[0.1em] sm:tracking-[0.14em] font-normal leading-tight uppercase px-4 will-change-transform opacity-0"
                 >
-                  Shoaib{" "}
-                  <span className="text-[#A68356] italic font-serif lowercase text-2xl sm:text-4xl select-none">
+                  Shoaib Shaikh{" "}
+                  <span className="text-[#A68356] italic font-serif lowercase text-xl sm:text-3xl select-none">
                     &amp;
                   </span>{" "}
-                  Tasmiya
+                  Tasmiya Bagawan
                 </h2>
               </div>
             </div>
@@ -826,7 +826,7 @@ export default function ShoaibTasmiyaInvitationPage() {
                     <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-[0_12px_28px_rgba(70,50,30,0.12)] border border-[#E5D7C3] my-4">
                       <Image
                         src="/cards/demo1/wedding-sections/woodrose-belagavi.jpg"
-                        alt="Woodrose Belagavi"
+                        alt="Woodrose Hotel Belagavi"
                         fill
                         sizes="(max-width: 640px) 90vw, 380px"
                         className="object-cover"
@@ -835,7 +835,7 @@ export default function ShoaibTasmiyaInvitationPage() {
 
                     <div className="mt-4 mb-1">
                       <h3 className="font-serif text-xl sm:text-2xl text-[#3E3024] font-normal tracking-wide">
-                        Woodrose
+                        Woodrose Hotel
                       </h3>
                       <p className="text-xs sm:text-[13px] font-sans tracking-wide text-[#7D6856] mt-1.5 leading-relaxed">
                         RS No. 46,47, KIADB, Industrial area, Kakati, Belagavi, Karnataka 591113
