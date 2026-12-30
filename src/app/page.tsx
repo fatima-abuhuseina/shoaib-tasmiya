@@ -837,8 +837,8 @@ export default function ShoaibTasmiyaInvitationPage() {
                       <h3 className="font-serif text-xl sm:text-2xl text-[#3E3024] font-normal tracking-wide">
                         Woodrose
                       </h3>
-                      <p className="text-xs sm:text-[13px] font-sans tracking-wide text-[#7D6856] mt-1.5">
-                        Belagavi
+                      <p className="text-xs sm:text-[13px] font-sans tracking-wide text-[#7D6856] mt-1.5 leading-relaxed">
+                        RS No. 46,47, KIADB, Industrial area, Kakati, Belagavi, Karnataka 591113
                       </p>
 
                       <div className="mt-5 mb-2">
