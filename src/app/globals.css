@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-card-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-card-sans), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-card-pinyon), "Pinyon Script", cursive;
+  --font-brush: var(--font-card-alex), "Alex Brush", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fbf7f2;
+  color: #2c2420;
+  overflow-x: hidden;
+}
+
+@keyframes timeline-line-beam {
+  0% {
+    background-position: 0 -60px;
+  }
+  100% {
+    background-position: 0 240px;
+  }
+}
+
+.animate-timeline-line-beam {
+  animation: timeline-line-beam 2.4s linear infinite;
+}
+
+@keyframes timeline-shine {
+  0% {
+    transform: translate(-180%, -50%) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  60% {
+    transform: translate(180%, -50%) rotate(25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(180%, -50%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.animate-timeline-shine {
+  animation: timeline-shine 3.2s ease-in-out infinite;
+}
