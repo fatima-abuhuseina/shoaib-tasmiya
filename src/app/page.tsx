@@ -856,6 +856,13 @@ export default function ShoaibTasmiyaInvitationPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Closing Family Sign-off */}
+              <div className="max-w-md mx-auto text-center mt-14 sm:mt-16 pt-6 border-t border-[#E3D3BE]/70">
+                <p className="font-serif italic text-xl sm:text-2xl text-[#4A3B2C] tracking-wide">
+                  From Shaikh and Bagawan Family
+                </p>
+              </div>
             </section>
           </div>
         </div>
