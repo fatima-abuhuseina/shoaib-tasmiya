@@ -350,7 +350,7 @@ export default function ShoaibTasmiyaInvitationPage() {
   const finaleOverlayRef = useRef<HTMLDivElement>(null);
   const finaleRingRef = useRef<HTMLDivElement>(null);
   const finaleTaglineRef = useRef<HTMLParagraphElement>(null);
-  const finaleNamesRef = useRef<HTMLHeadingElement>(null);
+  const finaleNamesRef = useRef<HTMLDivElement>(null);
 
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
@@ -723,7 +723,7 @@ export default function ShoaibTasmiyaInvitationPage() {
               >
                 <div
                   ref={finaleRingRef}
-                  className="relative w-72 sm:w-84 md:w-96 aspect-[1448/1086] flex items-center justify-center mb-6 sm:mb-8 -mt-8 sm:-mt-12 will-change-transform"
+                  className="relative w-72 max-w-[min(100%,40svh)] sm:w-84 md:w-96 aspect-[1448/1086] flex items-center justify-center mb-6 sm:mb-8 -mt-8 sm:-mt-12 will-change-transform"
                 >
                   <div className="absolute inset-0 bg-[#E5D2BA]/40 rounded-full blur-3xl pointer-events-none" />
                   <Image
@@ -743,16 +743,20 @@ export default function ShoaibTasmiyaInvitationPage() {
                   Union of hearts
                 </p>
 
-                <h2
-                  ref={finaleNamesRef}
-                  className="font-serif text-2xl sm:text-4xl md:text-5xl text-[#2C2420] tracking-[0.1em] sm:tracking-[0.14em] font-normal leading-tight uppercase px-4 will-change-transform opacity-0"
-                >
-                  Shoaib Shaikh{" "}
-                  <span className="text-[#A68356] italic font-serif lowercase text-xl sm:text-3xl select-none">
-                    &amp;
-                  </span>{" "}
-                  Tasmiya Bagawan
-                </h2>
+                <div ref={finaleNamesRef} className="will-change-transform opacity-0">
+                  <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl text-[#2C2420] tracking-[0.1em] sm:tracking-[0.14em] font-normal leading-tight uppercase px-4">
+                    Shoaib Shaikh{" "}
+                    <span className="text-[#A68356] italic font-serif lowercase text-xl sm:text-3xl select-none">
+                      &amp;
+                    </span>{" "}
+                    Tasmiya Bagawan
+                  </h2>
+                  <p className="mx-auto mt-4 max-w-lg font-serif text-base leading-snug text-[#4A3B2C] sm:text-xl text-pretty">
+                    With the blessings of the Almighty and our elders, we joyfully
+                    invite you to grace our engagement ceremony and bless us as we
+                    begin this beautiful new chapter of our lives.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
@@ -859,7 +863,7 @@ export default function ShoaibTasmiyaInvitationPage() {
 
               {/* Closing Family Sign-off */}
               <div className="max-w-md mx-auto text-center mt-14 sm:mt-16 pt-6 border-t border-[#E3D3BE]/70">
-                <p className="font-serif italic text-xl sm:text-2xl text-[#4A3B2C] tracking-wide">
+                <p className="font-serif text-xl sm:text-2xl text-[#2C2420] tracking-[0.1em] font-normal uppercase text-balance">
                   From Shaikh and Bagawan Family
                 </p>
               </div>
