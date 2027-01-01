@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ChevronDown, MapPin, Cake, Coffee, Sparkles } from "lucide-react";
+import { ChevronDown, MapPin, Cake, Coffee, Sparkles } from "lucide-react";
 
 // Custom interlocking engagement rings SVG
 const RingsIcon = ({
@@ -642,10 +642,8 @@ export default function ShoaibTasmiyaInvitationPage() {
                 aria-label="Tap to reveal the engagement invitation"
                 className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#75421F]"
               >
-                <span className="absolute top-[clamp(10%,calc(48%_-_max(17dvh,32vw)),31%)] left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 whitespace-nowrap rounded-full border border-[#BB8D61] bg-[#FFF7EE]/95 px-5 py-2 font-serif text-xl font-semibold text-[#60391F] shadow-sm sm:text-2xl">
-                  <ArrowRight aria-hidden="true" size={19} strokeWidth={1.6} />
+                <span className="absolute top-[clamp(10%,calc(48%_-_max(17dvh,32vw)),31%)] left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-[#BB8D61] bg-[#FFF7EE]/95 px-5 py-2 font-serif text-xl font-semibold text-[#60391F] shadow-sm sm:text-2xl">
                   Tap to reveal
-                  <ArrowLeft aria-hidden="true" size={19} strokeWidth={1.6} />
                 </span>
               </button>
             )}
