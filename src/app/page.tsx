@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import ScratchReveal from "./ScratchReveal";
 import Image from "next/image";
 import { ChevronDown, MapPin, Cake, Coffee, Sparkles } from "lucide-react";
 
@@ -62,6 +63,60 @@ const iconClass = (isActive: boolean) =>
       ? "text-[#8C5D24] drop-shadow-[0_2px_6px_rgba(212,175,55,0.45)]"
       : "text-[#A47F52]"
   }`;
+
+// Local calendar date in Belagavi (YYYY-MM-DD).
+const engagementDate = "2027-01-08";
+
+function EngagementCountdown({ date }: { date: string }) {
+  const start = Date.parse(`${date}T19:00:00+05:30`);
+  const [remaining, setRemaining] = useState<number | null>(null);
+
+  useEffect(() => {
+    let timer: number;
+    function tick() {
+      const seconds = Math.max(0, Math.ceil((start - Date.now()) / 1000));
+      setRemaining(seconds);
+      if (seconds > 0) timer = window.setTimeout(tick, 1000);
+    }
+    tick();
+    return () => window.clearTimeout(timer);
+  }, [start]);
+
+  if (!Number.isFinite(start)) return null;
+  const seconds = remaining ?? 0;
+  const values = [
+    Math.floor(seconds / 86400),
+    Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60,
+    seconds % 60,
+  ];
+
+  return (
+    <section aria-label="Engagement ceremony" className="w-full text-center font-serif text-[#4A3B2C]">
+      <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.2em] text-[#7A4515]">Engagement Date</p>
+      <h2 className="text-2xl sm:text-4xl">
+        <time dateTime={date}>
+          {new Date(start).toLocaleDateString("en-IN", {
+            dateStyle: "full",
+            timeZone: "Asia/Kolkata",
+          })}
+        </time>
+      </h2>
+      {seconds > 0 && (
+        <div role="timer" className="mx-auto mt-5 grid max-w-sm grid-cols-4 divide-x divide-[#E3D3BE]">
+          {["Days", "Hours", "Minutes", "Seconds"].map((label, index) => (
+            <div key={label}>
+              <span className="block text-3xl tabular-nums sm:text-4xl">
+                {String(values[index]).padStart(2, "0")}
+              </span>
+              <span className="font-sans text-[10px] uppercase tracking-wider text-[#805B35]">{label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 const engagementTimelineEvents: EngagementEventItem[] = [
   {
@@ -769,6 +824,9 @@ export default function ShoaibTasmiyaInvitationPage() {
           {/* SECTIONS BELOW UNION OF HEARTS: PURE WHITE BACKGROUND */}
           <div className="relative w-full bg-white z-10">
             <section className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 bg-white">
+              <ScratchReveal>
+                <EngagementCountdown date={engagementDate} />
+              </ScratchReveal>
               <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-center gap-8 sm:gap-10">
                 {/* SCREEN 1: THE EVENTS */}
                 <div className="relative w-full max-w-[420px] mx-auto rounded-[2.75rem] border border-[#E3D3BE] shadow-[0_18px_45px_rgba(75,55,35,0.08)] bg-white p-8 sm:p-9 overflow-hidden pt-16">
