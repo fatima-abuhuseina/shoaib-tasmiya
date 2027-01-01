@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { ChevronDown, MapPin, Cake, Coffee, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, MapPin, Cake, Coffee, Sparkles } from "lucide-react";
 
 // Custom interlocking engagement rings SVG
 const RingsIcon = ({
@@ -623,7 +623,6 @@ export default function ShoaibTasmiyaInvitationPage() {
       {/* 1. INITIAL SCREEN: FULLSCREEN INTRO CARD & CENTER HITBOX */}
       {!isOpened && (
         <main
-          onClick={handleOpenInvitation}
           className="fixed inset-0 z-20 w-full h-[100dvh] overflow-hidden bg-[#FAF4ED] cursor-pointer select-none"
         >
           <div className="relative w-full h-full">
@@ -636,12 +635,20 @@ export default function ShoaibTasmiyaInvitationPage() {
               className="object-cover object-center pointer-events-none"
             />
 
-            <div
-              className="absolute top-[48%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 sm:w-40 sm:h-40 rounded-full cursor-pointer flex items-center justify-center"
-              aria-label="Open Invitation"
-            >
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-white/0 hover:border-[#C5A880]/30 hover:bg-white/10 transition-all duration-300" />
-            </div>
+            {!isVideoPlaying && (
+              <button
+                type="button"
+                onClick={handleOpenInvitation}
+                aria-label="Tap to reveal the engagement invitation"
+                className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#75421F]"
+              >
+                <span className="absolute top-[clamp(10%,calc(48%_-_max(17dvh,32vw)),31%)] left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 whitespace-nowrap rounded-full border border-[#BB8D61] bg-[#FFF7EE]/95 px-5 py-2 font-serif text-xl font-semibold text-[#60391F] shadow-sm sm:text-2xl">
+                  <ArrowRight aria-hidden="true" size={19} strokeWidth={1.6} />
+                  Tap to reveal
+                  <ArrowLeft aria-hidden="true" size={19} strokeWidth={1.6} />
+                </span>
+              </button>
+            )}
           </div>
         </main>
       )}
